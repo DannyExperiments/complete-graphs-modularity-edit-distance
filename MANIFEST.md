@@ -3,6 +3,7 @@
 The SHA-256 ledger covers the following release files.
 
 - `.gitattributes`
+- `.github/workflows/lean.yml`
 - `.github/workflows/pdf.yml`
 - `.github/workflows/replay.yml`
 - `.github/workflows/verify.yml`
@@ -23,6 +24,8 @@ The SHA-256 ledger covers the following release files.
 - `STATUS.md`
 - `audits/LITERATURE.md`
 - `audits/MATHEMATICAL_AUDIT.md`
+- `formalization/Q2659Cut.lean`
+- `formalization/README.md`
 - `paper/BUILD_RECEIPT.json`
 - `paper/manuscript.pdf`
 - `paper/manuscript.tex`

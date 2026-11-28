@@ -8,3 +8,7 @@
 | The dense-case averaging argument yields a polynomial-time construction. | Internally reviewed proof | [Proof](PROOF.md), [audit](audits/MATHEMATICAL_AUDIT.md) |
 | Both exact methods give the same distributions at orders 4, 5 and 6. | Computational | [Replay, counts and scope](verification/README.md) |
 | Historical priority of the universal upper bound | Bounded literature search | [Sources and overlap](audits/LITERATURE.md) |
+
+### Scoped Lean result
+
+For integer internal edge counts a and b and crossing count c, the bipartition numerator equals 2(4ab − c²). The numerator is strictly positive exactly when c² < 4ab. Interpreting the sign as the sign of modularity requires a graph with at least one edge. The graph edit construction and the complete-graph lower bound are proved in the paper. [Declaration and replay](formalization/README.md)

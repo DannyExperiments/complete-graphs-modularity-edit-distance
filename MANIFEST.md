@@ -1,0 +1,42 @@
+# Repository inventory
+
+The SHA-256 ledger covers the following release files.
+
+- `.gitattributes`
+- `.github/workflows/pdf.yml`
+- `.github/workflows/replay.yml`
+- `.github/workflows/verify.yml`
+- `.gitignore`
+- `ABOUT.md`
+- `AI_DISCLOSURE.md`
+- `CITATION.cff`
+- `CLAIMS_EVIDENCE_MATRIX.md`
+- `CLAIM_SCOPE_AND_LIMITATIONS.md`
+- `CONTRIBUTING.md`
+- `LICENSE_STATUS.md`
+- `MANIFEST.md`
+- `PROOF.md`
+- `PROVENANCE.md`
+- `README.md`
+- `REPRODUCIBILITY.md`
+- `SECURITY.md`
+- `STATUS.md`
+- `audits/LITERATURE.md`
+- `audits/MATHEMATICAL_AUDIT.md`
+- `paper/BUILD_RECEIPT.json`
+- `paper/manuscript.pdf`
+- `paper/manuscript.tex`
+- `paper/references.bib`
+- `scripts/check_presentation.py`
+- `scripts/verify_repository.py`
+- `verification/README.md`
+- `verification/check.py`
+- `verification/independent.py`
+- `verification/replay.py`
+- `verification/results/independent-replay.txt`
+- `verification/results/packet-replay.txt`
+- `visualization/README.md`
+- `visualization/edits.gif`
+- `visualization/explorer.html`
+- `visualization/explorer.zip`
+- `visualization/render.py`

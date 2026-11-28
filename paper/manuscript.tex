@@ -1,0 +1,231 @@
+\documentclass[a4paper,11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amssymb,geometry}
+\geometry{margin=1in}
+\raggedbottom
+\DeclareMathSizes{10.95}{10.95}{8}{8}
+\DeclareMathSizes{10}{10}{8}{8}
+\DeclareMathSizes{9}{9}{8}{8}
+\DeclareMathSizes{8}{8}{8}{8}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\title[Edit distance to positive modularity]{Complete graphs maximize the edit distance to positive modularity}
+\date{}
+\begin{document}
+\begin{abstract}
+On a fixed set of $n\ge4$ vertices, every simple graph can be changed into a
+graph of positive Newman--Girvan modularity by at most
+$\lfloor n/2\rfloor+1$ single-edge edits. McDiarmid and Skerman proved
+that the complete graph requires this many edits and asked whether it is extremal.
+For graphs with more than $n$ edges and $n\ge6$, a random cut certifies
+that deleting crossing edges suffices. The expected value of the certificate
+depends only on the edge count and the sum of squared degrees. For sparser graphs,
+a pair of small degree sum gives a direct construction.
+\end{abstract}
+\maketitle
+
+\section{The extremal question}
+Let $G=(V,E)$ be a simple graph with $m$ edges. For $U\subseteq V$, write
+$e(U)$ for its number of internal edges and $\operatorname{vol}(U)$ for
+the sum of its vertex degrees. If $m>0$, the modularity of a partition
+$\mathcal P$ of $V$ is
+\[
+ q_{\mathcal P}(G)=\sum_{U\in\mathcal P}
+ \left(\frac{e(U)}{m}-\frac{\operatorname{vol}(U)^2}{4m^2}\right).
+\]
+The graph modularity $q^*(G)$ is the maximum over all partitions, with
+$q^*(G)=0$ for the edgeless graph. Let $\delta(G)$ be the fewest insertions
+and deletions of individual edges on $V$ needed to obtain positive modularity.
+
+\begin{theorem}\label{t:main}
+For every simple graph $G$ on $n\ge4$ vertices,
+\[
+       \delta(G)\ \le\ \delta(K_n)\ =\ \lfloor n/2\rfloor+1 .
+\]
+A set of edits attaining the upper bound or doing better can be found in
+deterministic polynomial time.
+\end{theorem}
+
+The equality for $K_n$ is Theorem~1 of McDiarmid and Skerman~\cite{ms}.
+Their Question~4 asks for the comparison with arbitrary graphs. Our task
+is to construct a suitable partition and a set of edits for each input graph.
+For a bipartition $(A,B)$ put $a=e(A)$, $b=e(B)$, and let $c$ count the
+crossing edges. Direct substitution, using $m=a+b+c$, gives
+\begin{equation}\label{eq:cut}
+ q_{(A,B)}(G)
+ =\frac{a+b}{m}-\frac{(2a+c)^2+(2b+c)^2}{4m^2}
+ =\frac{4ab-c^2}{2m^2}.
+\end{equation}
+This cut criterion also occurs in~\cite[Prop.~1.7]{lms}. For example, a
+balanced cut of $K_6$ gives $a=b=3$ and $c=9$. Four crossing deletions
+give $4ab=36>25=c_{\rm new}^2$. Three would only reach equality for
+this cut. The known complete-graph lower bound applies to all partitions.
+
+\clearpage
+\section{A cut that pays for its crossing edges}
+Throughout the proof let $k=\lfloor n/2\rfloor+1$. Given a cut, consider
+\[
+                   S=4ab-(c-k)^2 .
+\]
+If $S>0$, then each side already contains an edge. Delete $\min(c,k)$
+crossing edges. The new crossing count is $\max(c-k,0)$, whose square is at
+most $(c-k)^2$, so \eqref{eq:cut} certifies positive modularity. In
+particular the argument still works when the cut contains fewer than $k$
+edges to delete.
+
+\begin{lemma}\label{l:exp}
+In a cut determined by independent fair vertex signs,
+\[
+                    \E S=k(m-k)-\frac14\sum_{v\in V}d(v)^2.
+\]
+\end{lemma}
+\begin{proof}
+Let $X_v=+1$ on $A$ and $-1$ on $B$. A given edge crosses with probability
+$1/2$, so $\E c=m/2$. An edge $uv$ contributes $(X_u+X_v)/2$ to $a-b$,
+and hence
+\[
+              a-b=\tfrac12\sum_v d(v)X_v,\qquad
+              \E(a-b)^2=\tfrac14\sum_v d(v)^2 .
+\]
+Substitute $4ab=(m-c)^2-(a-b)^2$ in $S$. The terms in $c^2$ cancel,
+leaving $S=m^2-k^2-2(m-k)c-(a-b)^2$. Taking expectations proves the identity.
+\end{proof}
+
+We use the degree-square bound of de Caen~\cite{decaen}. A short proof
+is included to show exactly which information about the degrees enters.
+\begin{lemma}\label{l:degree}
+For $n\ge 2$ one has
+$\sum_v d(v)^2\le m(n-2)+2m^2/(n-1)$.
+\end{lemma}
+\begin{proof}
+Put $N=\binom n2$. Let $D$ be the unsigned vertex--edge incidence matrix
+of $K_n$, and $x$ the indicator vector of $E(G)$ in its edge set.
+Decompose $x=(m/N)\one+y$, with $y\perp\one$ and
+$\|y\|^2=m-m^2/N$. Since the column sums of $D$ are two,
+$z=Dy$ is perpendicular to the constant vertex vector. The off-diagonal
+entries of $DD^\top$ equal one and the diagonal entries equal $n-1$.
+Consequently $\|D^\top z\|^2=(n-2)\|z\|^2$.
+Cauchy--Schwarz applied to $\langle D^\top z,y\rangle=\|z\|^2$
+gives $\|z\|^2\le(n-2)\|y\|^2$, including $z=0$.
+As $Dx=(2m/n)\one+z$ is the degree vector, we obtain
+\[
+       \|Dx\|^2\le\frac{4m^2}{n}+(n-2)(m-m^2/N)
+                  =m(n-2)+\frac{2m^2}{n-1}.\qedhere
+\]
+\end{proof}
+
+The two lemmas give a lower bound depending only on $n$ and $m$,
+\begin{equation}\label{eq:bound}
+       \E S\ \ge\ F(m)=k(m-k)-\frac m4
+                    \left(n-2+\frac{2m}{n-1}\right).
+\end{equation}
+
+\clearpage
+\section{The dense and sparse ranges}
+For $n\ge6$ and $n+1\le m\le N$, the concavity of $F$ reduces strict
+positivity to the two endpoints. Substituting $k$ in~\eqref{eq:bound} gives
+\[
+\renewcommand{\arraystretch}{1.6}
+\begin{array}{c|cc}
+ &F(n+1)& F(N)\\ \hline
+ n\text{ even},\ n\ge6 &(n^2-5n-4)/(4(n-1)) & (n-4)(2n+1)/4\\
+ n\text{ odd},\ n\ge7 &(n+1)(n-5)/(4(n-1)) & (n^2-4n-1)/4
+\end{array}
+\]
+All four expressions are positive in the indicated ranges. At $n=5$,
+$F(7)=5/8$ and $F(10)=1$, which proves positivity for $7\le m\le10$.
+In each case some cut has $S>0$, and the crossing deletions above apply.
+
+\paragraph{At most $n$ edges on at least six vertices.}
+The average of $d(u)+d(v)$ over distinct unordered pairs is $4m/n$.
+Choose a pair with sum at most four, let $A=\{u,v\}$ and $B=V\setminus A$.
+If $B$ contains an edge, insert $uv$ if needed and leave at most one
+crossing edge. When $uv$ was absent there were at most four crossing
+edges, at a cost of at most one insertion and three deletions.
+When $uv$ was present, $d(u)+d(v)$ counts it twice and there were at most
+two crossing edges. In either case both sides now contain an edge and
+$4ab\ge4>c^2$. Four edits are affordable since $k\ge4$.
+
+If $B$ has no edge, every edge meets $A$, so $m\le4$. For $m>0$ keep
+one edge, delete the others, then join two vertices outside that edge.
+This takes at most $m$ edits and leaves two disjoint edges and some
+isolated vertices. The two edges can be placed on opposite sides of a
+cut with no crossings. For $m=0$, insert two disjoint edges.
+
+\paragraph{Four or five vertices and at most six edges.}
+Here $k=3$. If there are two disjoint edges, put both endpoints of
+one in $A$ and both endpoints of the other in $B$. Assign any remaining
+vertex to $B$. At most $m-2\le4$ edges cross, so at most three deletions
+leave $c\le1$ and $a,b\ge1$. Otherwise the nonisolated part of a nonempty
+graph is a star or a triangle. Indeed, if there are two edges $ux,uy$,
+then any edge avoiding $u$ must be $xy$ to meet them both.
+If $xy$ exists, every edge meeting all three belongs to that triangle.
+Graphs with zero or one edge are immediate. For $1\le m\le3$, keep
+one edge and create a disjoint second edge as above; for $m=0$ insert
+two. The only remaining case is a four-edge star on five vertices.
+Join two leaves and delete the edges from those leaves to the centre.
+Both resulting components contain an edge, so their partition has positive
+modularity. Together with the dense range this covers all graphs.
+
+\paragraph{Finding the edits.}
+In the dense range, fix the signs successively, choosing the larger
+conditional expectation of $S$ at each step (either value in a tie).
+The expansion in Lemma~\ref{l:exp} is a quadratic polynomial in the
+signs, since $c=\sum_{uv\in E}(1-X_uX_v)/2$. Its conditional
+expectation with the other signs independent and fair is computable by
+termwise averaging in polynomial time. The final score is at least its
+positive initial mean. The sparse constructions require only degree
+counts, adjacency tests, and edge scans. This proves Theorem~\ref{t:main}.
+
+\clearpage
+\section{Scope and finite checks}
+The known value of $\delta(K_n)$ supplies sharpness. Theorem~3 of~\cite{ms}
+also determines the distance for complete bipartite graphs. A further
+range follows from their Proposition~2. For $n\ge5$, suppose that $t$
+edges are missing from $K_n$ and $t\le2k$. In a uniformly random balanced
+cut, each missing edge crosses with probability at least one half.
+Choose such a cut meeting $s\ge t/2$ missing edges. Retain $\min(s,k)$ of
+those missing edges, then edit the graph so that exactly $k$ edges are
+missing, all across this cut. There are at least $k$ possible crossing
+pairs. The cost of the change is the symmetric difference
+\[
+               t+k-2\min(s,k)\ \le\ k.
+\]
+Proposition~2 of~\cite{ms} gives positive modularity for the resulting
+graph with bipartite complement. Theorem~\ref{t:main} supplies the
+bound for arbitrary input graphs, including those outside this range.
+
+For a finite check, the two implementations accompanying this paper
+computed exact distances for every labelled graph on four through six
+vertices. The first tests all bipartitions, possible internal-edge
+additions, and crossing-edge deletions. For a specified cut any other
+edits can be omitted, since they decrease the left-hand side or increase
+the right-hand side of $4ab>c^2$. The second starts with all positive
+graphs and explores the space of labelled graphs by breadth-first search,
+using one edge toggle per step. To generate its starting set it tests
+the modularity formula for all bipartitions. A graph has positive
+modularity precisely when some bipartition has positive modularity
+\cite[Prop.~1.7]{lms}. The two distance histograms agree.
+\[
+\begin{array}{c|rrrrr}
+ n\ \backslash\ \delta&0&1&2&3&4\\ \hline
+ 4&15&33&15&1&0\\
+ 5&702&300&21&1&0\\
+ 6&30\,364&2\,262&126&15&1
+\end{array}
+\]
+For example, on five vertices the complete graph alone needs three
+edits. The general theorem concerns the value of the maximum and
+makes no uniqueness assertion. The proof above is independent of
+these finite counts.
+
+\smallskip
+\noindent\textit{Research disclosure.} The proof and its checks were developed
+with AI assistance under human direction. ChatGPT Astra 6.2 (OpenAI Codex)
+audited the mathematics and GPT-6.2 Sol checked the related literature.
+Internally reviewed, not peer reviewed.
+\bibliographystyle{amsplain}
+\bibliography{references}
+\end{document}

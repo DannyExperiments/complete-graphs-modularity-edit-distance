@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Four edits on the complete graph K₆</title>
+<style>
+:root{color-scheme:light;font:16px/1.5 system-ui,sans-serif;color:#173b40;background:#f7f7f0}
+*{box-sizing:border-box}body{max-width:960px;margin:auto;padding:clamp(14px,3vw,36px)}h1{font-size:clamp(1.55rem,4vw,2.8rem);line-height:1.1;margin:0 0 8px}p{margin:6px 0 15px}canvas{display:block;width:100%;height:clamp(240px,42vw,390px);touch-action:pan-y}section{border:1px solid #b9cbc4;border-radius:14px;overflow:hidden;background:#fffefa}fieldset{border:0;margin:0;padding:0}label,output{font-weight:650}input[type=range]{width:min(220px,60vw);vertical-align:middle;accent-color:#12665d}button{padding:6px 10px;border:1px solid #859b95;border-radius:5px;background:white;color:inherit;cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid #b57520}#stats{background:#eaf0e9;padding:14px 18px}.controls{display:flex;gap:12px 26px;align-items:center;flex-wrap:wrap;padding:14px 18px;border-top:1px solid #d9e0d8}.value{font-size:1.22rem;font-weight:700}#note{margin-bottom:0}.key{display:flex;gap:18px;flex-wrap:wrap;font-size:.9rem}.a,.b,.c{border-bottom:3px solid #17766a}.b{border-color:#b46432}.c{border-color:#88949a}.foot{font-size:.92rem;color:#456060;margin-top:14px}
+</style>
+<h1>Four edits on the complete graph K₆</h1>
+<p>Keep the two triangles intact. Remove one crossing edge at a time and watch the modularity of this partition.</p>
+<section><canvas id="view" aria-label="Two triangles A and B connected by crossing edges. Drag horizontally to rotate." role="img"></canvas>
+<div id="stats" aria-live="polite"><div class="value" id="score"></div><div id="counts"></div><p id="note"></p></div>
+<div class="controls"><label>Edges removed <output id="removed">0</output><br><input type="range" id="edits" min="0" max="4" value="0" step="1"></label>
+<label>View angle<br><input type="range" id="angle" min="-180" max="180" value="31"></label>
+<button type="button" id="reset">Reset view</button></div></section>
+<p class="key"><span class="a">Triangle A</span><span class="b">Triangle B</span><span class="c">Crossing edge</span></p>
+<p class="foot">If the two sides have a and b internal edges and c crossing edges, their partition has positive modularity exactly when 4ab &gt; c². This example realizes the four-edit bound for K₆. The universal upper bound requires a separate proof.</p>
+<script id="graph" type="application/json">{"left":["A1","A2","A3"],"right":["B1","B2","B3"],"remove":[[0,3],[1,4],[2,5],[0,4]]}</script>
+<script>
+'use strict';
+const graph=JSON.parse(document.getElementById('graph').textContent);
+const labels=graph.left.concat(graph.right);
+const points=labels.map((name,i)=>{const t=2*Math.PI*(i%3)/3+(i<3?0:.38);return [i<3?-1.35:1.35,Math.cos(t),Math.sin(t)]});
+const canvas=document.getElementById('view'),ctx=canvas.getContext('2d'),edits=document.getElementById('edits'),angle=document.getElementById('angle');
+const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
+function draw(){
+ const n=Number(edits.value),r=Number(angle.value)*Math.PI/180,w=canvas.clientWidth,h=canvas.clientHeight,d=window.devicePixelRatio||1;
+ canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);ctx.setTransform(d,0,0,d,0,0);
+ const scale=Math.min(w/4.4,h/2.85),locations=points.map(([x,y,z])=>{const X=x*Math.cos(r)-z*Math.sin(r),Z=x*Math.sin(r)+z*Math.cos(r);return {x:w/2+scale*X,y:h/2-scale*(y*Math.cos(.29)-Z*Math.sin(.29)),depth:y*Math.sin(.29)+Z*Math.cos(.29)}});
+ const missing=graph.remove.slice(0,n);
+ const edges=[];let a=0,b=0,c=0;
+ for(let i=0;i<6;i++)for(let j=i+1;j<6;j++){
+  if(missing.some(pair=>pair[0]===i&&pair[1]===j))continue;
+  const cross=(i<3)!==(j<3);if(cross)c++;else if(i<3)a++;else b++;
+  edges.push({i,j,cross});
+ }
+ edges.sort((e,f)=>Number(f.cross)-Number(e.cross));
+ for(const {i,j,cross} of edges){ctx.beginPath();ctx.moveTo(locations[i].x,locations[i].y);ctx.lineTo(locations[j].x,locations[j].y);ctx.lineWidth=cross?1.8:4;ctx.strokeStyle=cross?'#839299':(i<3?'#17766a':'#b46432');ctx.stroke()}
+ locations.map((p,i)=>({...p,i})).sort((p,q)=>p.depth-q.depth).forEach(({x,y,i})=>{ctx.beginPath();ctx.arc(x,y,13,0,2*Math.PI);ctx.fillStyle=i<3?'#10685e':'#995027';ctx.fill();ctx.strokeStyle='white';ctx.lineWidth=2;ctx.stroke();ctx.font='bold 11px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='white';ctx.fillText(labels[i],x,y)});
+ const lhs=4*a*b,rhs=c*c,num=lhs-rhs,den=2*(a+b+c)**2,g=gcd(num,den);
+ const frac=num===0?'0':(num<0?'−':'')+Math.abs(num)/g+'/'+den/g;
+ document.getElementById('removed').value=n;
+ document.getElementById('score').textContent='Partition modularity = '+frac;
+ document.getElementById('counts').textContent='Internal edges  '+a+' and '+b+'   ·   Crossing edges  '+c+'   ·   4ab = '+lhs+'   ·   c² = '+rhs;
+ document.getElementById('note').textContent=n===4?'36 exceeds 25. These two triangles now witness positive modularity.':(n===3?'36 equals 36. One more crossing edge must go for this cut to be positive.':'The square of the crossing count still exceeds 36.');
+}
+edits.addEventListener('input',draw);angle.addEventListener('input',draw);window.addEventListener('resize',draw);
+document.getElementById('reset').onclick=()=>{angle.value=31;edits.value=0;draw()};
+let drag=null;canvas.onpointerdown=e=>{drag=[e.clientX,Number(angle.value)];canvas.setPointerCapture(e.pointerId)};
+canvas.onpointermove=e=>{if(drag){angle.value=(((drag[1]+(e.clientX-drag[0])*.6+180)%360)+360)%360-180;draw()}};
+canvas.onpointerup=canvas.onpointercancel=()=>{drag=null};draw();
+</script>
+</html>

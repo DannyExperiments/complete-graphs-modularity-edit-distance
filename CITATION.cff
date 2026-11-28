@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "Please cite the version DOI."
+type: software
+title: "Complete graphs maximize the edit distance to positive modularity"
+authors:
+  - name: "DannyExperiments"
+repository-code: "https://github.com/DannyExperiments/complete-graphs-modularity-edit-distance"
+version: "1.0.0"
+date-released: 2026-11-28
+doi: "10.5281/zenodo.24629698"
+keywords:
+  - "graph modularity"
+  - "Newman–Girvan modularity"
+  - "graph edit distance"
+  - "extremal graph theory"
+  - "complete graphs"
+  - "probabilistic method"
